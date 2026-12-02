@@ -15,7 +15,7 @@ Investigar, compreender e propor uma pequena evolução em um software livre exi
 
 ## Resumo da proposta de evolução
 
-[PREENCHER APÓS A INVESTIGAÇÃO]
+Adição de **Silenciamento Temporário Programado (`muted_until`)** ao modelo `Check` e à API REST (`POST /api/v3/checks/<uuid>/mute`), permitindo suprimir alertas durante janelas de manutenção planejada com expiração automática — evitando falsos positivos e o risco de esquecer um check em estado `paused` indefinidamente. Detalhes em [`05-evolucao/README.md`](05-evolucao/README.md) e [`06-implementacao/README.md`](06-implementacao/README.md).
 
 ## Estrutura do repositório
 
@@ -32,7 +32,11 @@ Investigar, compreender e propor uma pequena evolução em um software livre exi
 
 ## Como executar
 
-[PREENCHER APÓS A IMPLEMENTAÇÃO]
+Veja as instruções detalhadas de execução e validação dos testes automatizados da intervenção experimental em [`06-implementacao/README.md`](06-implementacao/README.md):
+
+```powershell
+python "rodar o projeto\healthchecks-original\healthchecks\manage.py" test hc.api.tests.test_mute hc.api.tests.test_pause hc.api.tests.test_resume hc.api.tests.test_sendalerts
+```
 
 ## Licença do software analisado
 

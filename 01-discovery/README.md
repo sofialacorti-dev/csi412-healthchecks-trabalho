@@ -1,22 +1,22 @@
 # 01 — Discovery: O que é o Healthchecks?
 
-> Investigação realizada em 09/11/2026 sobre o release **v5.0.3** (publicado em 27/10/2026).
+> Investigação realizada em 09/11/2026 sobre o release v5.0.3 (publicado em 27/10/2026).
 > Toda seção abaixo indica a evidência que sustenta a afirmação, no formato **[E#]**.
 
 ---
 
 ## 1. O que é o software?
 
-**Healthchecks** é um serviço de monitoramento de _cron jobs_ e tarefas agendadas ("cron job monitoring service"). Ele funciona com base no modelo **dead man's switch**: o sistema monitorado deve enviar um "ping" (requisição HTTP ou e-mail) periodicamente para o Healthchecks. Se o ping esperado **não chega no prazo**, o Healthchecks envia alertas por múltiplos canais.
+Healthchecks é um serviço de monitoramento de _cron jobs_ e tarefas agendadas ("cron job monitoring service"). Ele funciona com base no modelo dead man's switch: o sistema monitorado deve enviar um "ping" (requisição HTTP ou e-mail) periodicamente para o Healthchecks. Se o ping esperado **não chega no prazo**, o Healthchecks envia alertas por múltiplos canais.
 
-- **Definição do próprio projeto:** _"Healthchecks is a cron job monitoring service. It listens for HTTP requests and email messages ('pings') from your cron jobs and scheduled tasks ('checks'). When a ping does not arrive on time, Healthchecks sends out alerts."_ — README do repositório [[E1]](https://github.com/healthchecks/healthchecks/blob/master/README.md)
-- **Versão analisada:** v5.0.3, publicada em 27/10/2026 [[E2]](https://github.com/healthchecks/healthchecks/releases/tag/v5.0.3)
+- Definição do próprio projeto: _"Healthchecks is a cron job monitoring service. It listens for HTTP requests and email messages ('pings') from your cron jobs and scheduled tasks ('checks'). When a ping does not arrive on time, Healthchecks sends out alerts."_ — README do repositório [[E1]](https://github.com/healthchecks/healthchecks/blob/master/README.md)
+- Versão analisada: v5.0.3, publicada em 27/10/2026 [[E2]](https://github.com/healthchecks/healthchecks/releases/tag/v5.0.3)
 
 ### O problema que o software resolve
 
-Falhas em tarefas agendadas (backups, relatórios, renovação de certificados) costumam ser **silenciosas**: o cron roda (ou falha) sem ninguém olhando, e o problema só é descoberto semanas depois, quando alguém precisa do backup que nunca foi gerado. O próprio projeto descreve isso na documentação pública: _"A failed cron job often has no immediate visible consequences and can go unnoticed for a long time."_ [[E3]](https://healthchecks.io/)
+Falhas em tarefas agendadas (backups, relatórios, renovação de certificados) costumam ser silenciosas: o cron roda (ou falha) sem ninguém olhando, e o problema só é descoberto semanas depois, quando alguém precisa do backup que nunca foi gerado. O próprio projeto descreve isso na documentação pública: _"A failed cron job often has no immediate visible consequences and can go unnoticed for a long time."_ [[E3]](https://healthchecks.io/)
 
-O Healthchecks inverte a lógica: em vez de monitorar se o processo rodou, ele alerta quando o **sinal de sucesso esperado não chega**.
+O Healthchecks inverte a lógica: em vez de monitorar se o processo rodou, ele alerta quando o sinal de sucesso esperado não chega.
 
 ### Como funciona (modelo de uso)
 
@@ -26,13 +26,13 @@ O Healthchecks inverte a lógica: em vez de monitorar se o processo rodou, ele a
 4. Estados possíveis de um check: **New** (sem pings ainda), **Up**, **Late** (passou do Period, dentro do Grace) e **Down** (passou de Period + Grace → dispara notificação) [[E4]](https://healthchecks.io/).
 5. Alternativamente ao Period, o usuário pode definir a expectativa via **expressão cron**, interpretada pela biblioteca `cronsim` [[E1]](https://github.com/healthchecks/healthchecks/blob/master/README.md).
 
----
+---![alt text](image.png)
 
 ## 2. Público-alvo e principais usuários
 
-**Público-alvo:** desenvolvedores, administradores de sistemas (sysadmins), engenheiros DevOps/SRE e equipes técnicas que operam servidores, automações e tarefas agendadas.
+Público-alvo: desenvolvedores, administradores de sistemas (sysadmins), engenheiros DevOps/SRE e equipes técnicas que operam servidores, automações e tarefas agendadas.
 
-**Evidências de quem usa:**
+Evidências de quem usa:
 
 - Os casos de uso listados publicamente pelo projeto são todos técnicos: backups de filesystem/banco de dados, e-mails de relatório diários/semanais, renovação de SSL, jobs do Jenkins, tarefas agendadas do Windows, `wp-cron`, GitHub workflows, Kubernetes CronJobs, verificação de replicação de banco, espaço em disco, "I'm alive" de servidores/NAS/routers [[E5]](https://healthchecks.io/)
 - Depoimentos públicos de usuários incluem fundadores de empresas de tecnologia e desenvolvedores que o usam para monitorar gateways IoT e processos de servidor [[E5]](https://healthchecks.io/)
@@ -60,7 +60,7 @@ O Healthchecks inverte a lógica: em vez de monitorar se o processo rodou, ele a
 
 ## 4. Tecnologias utilizadas
 
-**Evidência principal:** `requirements.txt` do repositório [[E8]](https://github.com/healthchecks/healthchecks/blob/master/requirements.txt) e README [[E1]](https://github.com/healthchecks/healthchecks/blob/master/README.md).
+Evidência principal: `requirements.txt` do repositório [[E8]](https://github.com/healthchecks/healthchecks/blob/master/requirements.txt) e README [[E1]](https://github.com/healthchecks/healthchecks/blob/master/README.md).
 
 | Camada                              | Tecnologia                                                                        | Evidência                                                                                                                                                                                                          |
 | ----------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
