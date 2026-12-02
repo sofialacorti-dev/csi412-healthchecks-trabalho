@@ -60,8 +60,10 @@ System check identified no issues (0 silenced).
 
 Conforme a Seção 7 do enunciado (`csi412_tp.pdf`) e a política do Healthchecks documentada em `02-processo/README.md` (PRs desativados no upstream):
 
-- **Branch sugerida no fork da dupla:** `feat/scheduled-mute`
+- **Fork da dupla:** https://github.com/sofialacorti-dev/healthchecks
+- **Branch publicada:** `feat/scheduled-mute`
+- **Pull Request:** https://github.com/sofialacorti-dev/healthchecks/pull/1
 - **Checklist para entrega no GitHub:**
-  - [ ] Publicar os commits da intervenção no fork próprio da dupla no GitHub.
-  - [ ] Abrir Pull Request da branch `feat/scheduled-mute` para `main` com descrição das alterações e saída dos 36 testes.
-  - [ ] Registrar a revisão (*Code Review* / aprovação) feita pela segunda integrante da dupla no PR.
+  - [x] Publicar os commits da intervenção no fork próprio da dupla no GitHub.
+  - [x] Abrir Pull Request da branch `feat/scheduled-mute` para `master` com descrição das alterações e saída dos 36 testes.
+  - [ ] Registrar a revisão (*Code Review* / aprovação) feita pela segunda integrante da dupla (`@mariacrd1`) no PR #1.
