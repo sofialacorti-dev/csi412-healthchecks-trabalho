@@ -21,7 +21,7 @@ O Healthchecks inverte a lógica: em vez de monitorar se o processo rodou, ele a
 4. Estados possíveis de um check: **New** (sem pings ainda), **Up**, **Late** (passou do Period, dentro do Grace) e **Down** (passou de Period + Grace → dispara notificação) [[E4]](https://healthchecks.io/).
 5. Alternativamente ao Period, o usuário pode definir a expectativa via **expressão cron**, interpretada pela biblioteca `cronsim` [[E1]](https://github.com/healthchecks/healthchecks/blob/master/README.md).
 
----![alt text](image.png)
+---
 
 ## 2. Público-alvo e principais usuários
 
@@ -33,21 +33,16 @@ Principais usuários: usuário, desenvolvedor, administrador de sistemas e membr
 
 ## 3. Principais funcionalidades
 
-| #   | Funcionalidade                                                                                                                                                                                                     | Evidência                                                                                                                                                 |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| F1  | Recebimento de pings via **HTTP** e via **e-mail** (servidor SMTP embutido, comando `manage.py smtpd`)                                                                                                             | README [[E1]](https://github.com/healthchecks/healthchecks/blob/master/README.md)                                                                         |
-| F2  | **Dashboard web** "My Checks" com atualização ao vivo do status de todos os checks                                                                                                                                 | README e página oficial [[E1]](https://github.com/healthchecks/healthchecks/blob/master/README.md) [[E4]](https://healthchecks.io/)                       |
-| F3  | Configuração de **Period + Grace Time** ou **expressão cron** por check (biblioteca `cronsim`)                                                                                                                     | README [[E1]](https://github.com/healthchecks/healthchecks/blob/master/README.md)                                                                         |
-| F4  | **Alertas em 25+ integrações**: E-mail, Webhooks, Slack, Discord, Telegram, MS Teams, PagerDuty, Opsgenie, Pushover, Signal, Matrix, Trello, Zulip, Gotify, ntfy, Spike.sh, SMS, ligação telefônica, WhatsApp etc. | README e página oficial [[E1]](https://github.com/healthchecks/healthchecks/blob/master/README.md) [[E5]](https://healthchecks.io/)                       |
-| F5  | **Log de eventos por check** (pings recebidos, notificações enviadas) com atualização ao vivo                                                                                                                      | README [[E1]](https://github.com/healthchecks/healthchecks/blob/master/README.md)                                                                         |
-| F6  | **Status badges públicos** com URLs difíceis de adivinhar, para uso em READMEs e status pages                                                                                                                      | README [[E1]](https://github.com/healthchecks/healthchecks/blob/master/README.md)                                                                         |
-| F7  | **API** para criação/gerenciamento de checks programaticamente                                                                                                                                                     | rodapé do site oficial: link "API" [[E5]](https://healthchecks.io/), docs da API [[E6]](https://healthchecks.io/docs/api/)                                |
-| F8  | **Relatórios mensais/semanais** e lembretes diários/horários por e-mail (comando `sendreports`)                                                                                                                    | README [[E1]](https://github.com/healthchecks/healthchecks/blob/master/README.md)                                                                         |
-| F9  | **Gestão de equipes:** projetos, membros de time, acesso somente-leitura                                                                                                                                           | README _"team management features: projects, team members, read-only access"_ [[E1]](https://github.com/healthchecks/healthchecks/blob/master/README.md)  |
-| F10 | **Autenticação:** login por magic link e-mail, senha, **WebAuthn 2FA** (chaves de segurança) e autenticação externa via header de proxy                                                                            | README [[E1]](https://github.com/healthchecks/healthchecks/blob/master/README.md)                                                                         |
-| F11 | **Self-hosting**: Dockerfile oficial e imagens pré-construídas multi-arquitetura (amd64, arm/v7, arm64)                                                                                                            | README e Docker Hub [[E1]](https://github.com/healthchecks/healthchecks/blob/master/README.md) [[E7]](https://hub.docker.com/r/healthchecks/healthchecks) |
-| F12 | Armazenamento opcional dos **corpos de ping grandes em S3** (object storage compatível)                                                                                                                            | README [[E1]](https://github.com/healthchecks/healthchecks/blob/master/README.md)                                                                         |
-
+- **Recebimento de pings:** Suporte a requisições HTTP e envio de e-mails.
+- **Dashboard web:** Atualização ao vivo do status de todos os *checks*.
+- **Configuração de agendamento:** Definição via **Period + Grace Time** ou **expressão cron** por *check* (biblioteca `cronsim`).
+- **Alertas em 25+ integrações:** E-mail, Webhooks, Slack, Discord, Telegram, MS Teams, PagerDuty, Opsgenie, Pushover, Signal, Matrix, Trello, Zulip, Gotify, ntfy, Spike.sh, SMS, ligação telefônica, WhatsApp e mais.
+- **Log de eventos por check:** Registro de pings recebidos e notificações enviadas com atualização ao vivo.
+- **Status badges públicos:** URLs difíceis de adivinhar para uso em `READMEs` e *status pages*.
+- **API:** Criação e gerenciamento de *checks* de forma programática.
+- **Relatórios e lembretes por e-mail:** Relatórios mensais/semanais e lembretes diários/horários.
+- **Gestão de equipes:** Suporte a projetos, membros de time e acesso somente-leitura.
+- **Autenticação:** Login por *magic link* (e-mail), senha e autenticação externa via *header* de proxy.
 ---
 
 ## 4. Tecnologias utilizadas
