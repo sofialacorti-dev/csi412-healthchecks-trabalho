@@ -47,31 +47,9 @@ Principais usuários: usuário, desenvolvedor, administrador de sistemas e membr
 
 ## 4. Tecnologias utilizadas
 
-Evidência principal: `requirements.txt` do repositório [[E8]](https://github.com/healthchecks/healthchecks/blob/master/requirements.txt) e README [[E1]](https://github.com/healthchecks/healthchecks/blob/master/README.md).
-
-| Camada                              | Tecnologia                                                                        | Evidência                                                                                                                                                                                                          |
-| ----------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Linguagem                           | Python 3.12+                                                                      | README [[E1]](https://github.com/healthchecks/healthchecks/blob/master/README.md); release v5.0.3 atualiza imagem Docker para Python 3.14 [[E2]](https://github.com/healthchecks/healthchecks/releases/tag/v5.0.3) |
-| Framework web                       | Django 6.1 (`Django[argon2]==6.1.3`)                                              | requirements.txt [[E8]](https://github.com/healthchecks/healthchecks/blob/master/requirements.txt)                                                                                                                 |
-| Banco de dados                      | PostgreSQL, MySQL ou MariaDB (driver `psycopg==3.3.8`); SQLite em desenvolvimento | README [[E1]](https://github.com/healthchecks/healthchecks/blob/master/README.md) + requirements.txt [[E8]](https://github.com/healthchecks/healthchecks/blob/master/requirements.txt)                             |
-| Agendamento cron                    | `cronsim==2.8` (parser de expressões cron)                                        | requirements.txt [[E8]](https://github.com/healthchecks/healthchecks/blob/master/requirements.txt)                                                                                                                 |
-| 2FA / WebAuthn                      | `fido2==2.2.1`                                                                    | requirements.txt [[E8]](https://github.com/healthchecks/healthchecks/blob/master/requirements.txt)                                                                                                                 |
-| TOTP                                | `pyotp==2.10.0`                                                                   | requirements.txt [[E8]](https://github.com/healthchecks/healthchecks/blob/master/requirements.txt)                                                                                                                 |
-| JWT                                 | `PyJWT[crypto]==2.15.1`                                                           | requirements.txt [[E8]](https://github.com/healthchecks/healthchecks/blob/master/requirements.txt)                                                                                                                 |
-| QR codes                            | `segno==1.6.6` (provável uso em QR de 2FA/TOTP — _a verificar no código_)         | requirements.txt [[E8]](https://github.com/healthchecks/healthchecks/blob/master/requirements.txt)                                                                                                                 |
-| HTTP client (pings de saída)        | `pycurl==7.49.0`                                                                  | requirements.txt [[E8]](https://github.com/healthchecks/healthchecks/blob/master/requirements.txt)                                                                                                                 |
-| Servidor SMTP para pings por e-mail | `minismtpd==0.5` (comando `manage.py smtpd`)                                      | requirements.txt [[E8]](https://github.com/healthchecks/healthchecks/blob/master/requirements.txt) + README [[E1]](https://github.com/healthchecks/healthchecks/blob/master/README.md)                             |
-| Validação de dados                  | `pydantic==2.14.3`                                                                | requirements.txt [[E8]](https://github.com/healthchecks/healthchecks/blob/master/requirements.txt)                                                                                                                 |
-| Assets estáticos                    | `django-compressor==4.6` e `whitenoise==6.12.0`                                   | requirements.txt [[E8]](https://github.com/healthchecks/healthchecks/blob/master/requirements.txt)                                                                                                                 |
-| Métricas                            | `statsd==4.0.1`                                                                   | requirements.txt [[E8]](https://github.com/healthchecks/healthchecks/blob/master/requirements.txt)                                                                                                                 |
-| Empacotamento/infra                 | Docker oficial, reverse proxy recomendado (nginx/Caddy/HAProxy)                   | README [[E1]](https://github.com/healthchecks/healthchecks/blob/master/README.md)                                                                                                                                  |
-
-**Arquitetura de processos** (README [[E1]](https://github.com/healthchecks/healthchecks/blob/master/README.md)):
-
-- Servidor web (uWSGI/gunicorn em produção; `runserver` só em desenvolvimento)
-- `manage.py sendalerts` — loop contínuo que detecta mudanças de estado e envia notificações
-- `manage.py sendreports --loop` — relatórios e lembretes periódicos
-- `manage.py smtpd` — listener SMTP para pings via e-mail
+Linguagem: Python 3.12+                                                                      
+Framework: Django 6.1                                              
+Banco de dados: PostgreSQL, MySQL ou MariaDB                              
 
 ---
 
@@ -83,15 +61,7 @@ Evidência principal: `requirements.txt` do repositório [[E8]](https://github.c
 
 Também declarada no README: _"Healthchecks is licensed under the BSD 3-clause license."_ [[E1]](https://github.com/healthchecks/healthchecks/blob/master/README.md)
 
-**Implicação prática:** licença permissiva — permite uso, modificação, redistribuição e uso comercial, desde que o aviso de copyright seja mantido. Não é copyleft (ao contrário de GPL).
-
----
-
-## 6. Modelo de negócio / distribuição
-
-- **SaaS hospedado** (gratuito até 20 checks) em https://healthchecks.io — mantido pela empresa SIA Monkey See Monkey Do [[E5]](https://healthchecks.io/)
-- **Self-hosted gratuito:** qualquer pessoa pode rodar sua própria instância a partir do código-fonte [[E1]](https://github.com/healthchecks/healthchecks/blob/master/README.md)
-- Desenvolvimento primariamente conduzido por **Pēteris Caune (@cuu508)**, autor da release v5.0.3 [[E2]](https://github.com/healthchecks/healthchecks/releases/tag/v5.0.3)
+**Implicação prática:** licença permissiva — permite uso, modificação, redistribuição e uso comercial, desde que o aviso de copyright seja mantido.
 
 ---
 
@@ -99,42 +69,18 @@ Também declarada no README: _"Healthchecks is licensed under the BSD 3-clause l
 
 ### Persona 1 — Rafael, engenheiro DevOps (29 anos)
 
-- **Contexto:** trabalha em uma fintech com ~15 servidores e dezenas de jobs agendados (backups noturnos de banco, sincronização de dados, renovação de certificados SSL).
+- **Contexto:** trabalha em uma fintech com ~15 servidores e jobs agendados (backups noturnos de banco, sincronização de dados).
 - **Comportamento:** administra crontabs espalhados por vários servidores; usa Slack como canal central de alertas da equipe.
-- **Necessidade:** saber, o mais rápido possível, quando um job crítico falhou — sem ter que abrir mão de ferramentas pagas pesadas.
-- **Evidências que sustentam esta persona:** casos de uso descritos publicamente (backups, renovação de SSL, pipelines de dados, monitoramento de recursos de sistema) [[E5]](https://healthchecks.io/); integrações com Slack, PagerDuty, Opsgenie (ferramentas típicas de equipes DevOps) [[E1]](https://github.com/healthchecks/healthchecks/blob/master/README.md).
+- **Necessidade:** saber, o mais rápido possível, quando um job crítico falhou, sem ter que abrir mão de ferramentas pagas pesadas.
 
-**JTBD (Job to Be Done):**
-
-> **Quando** um job de backup noturno falha silenciosamente em um dos meus servidores, **quero** receber um alerta no Slack da equipe dentro do prazo de tolerância que defini, **para** poder corrigir ou acionar o plano de contingência antes que a falta do backup vire um problema real para o negócio.
+**JTBD (Job to Be Done):** Quando um job de backup noturno falha silenciosamente em um dos meus servidores, quero receber um alerta no Slack da equipe dentro do prazo de tolerância que defini, para poder corrigir ou acionar o plano de contingência antes que a falta do backup vire um problema real para o negócio.
 
 ### Persona 2 — Ana, desenvolvedora full-stack e mantenedora de SaaS (34 anos)
 
 - **Contexto:** mantém sozinha um SaaS com poucos clientes; roda uma instância self-hosted do Healthchecks em um VPS próprio porque prefere não depender de serviço pago nem enviar dados para terceiros.
 - **Comportamento:** escreve os próprios scripts de manutenção (limpeza, envio de relatórios, verificação de integridade); monitora também "estou viva" do próprio servidor.
-- **Necessidade:** monitoramento barato (grátis), leve e de configuração em minutos — um `curl` no fim do script resolve.
-- **Evidências que sustentam esta persona:** modelo self-hosted documentado (Docker, configuração via variáveis de ambiente) [[E1]](https://github.com/healthchecks/healthchecks/blob/master/README.md); caso de uso "send simple, unconditional 'I'm alive' messages from your server (or your NAS, router, Raspberry Pi...)" [[E5]](https://healthchecks.io/); depoimento público de usuário mantenedor de SaaS (_"founder of WhatIsMyBrowser.com"_) [[E5]](https://healthchecks.io/).
+- **Necessidade:** monitoramento barato (grátis), leve e de configuração em minutos.
 
-**JTBD (Job to Be Done):**
-
-> **Quando** eu adiciono uma nova tarefa agendada ao meu servidor, **quero** registrá-la no Healthchecks em menos de um minuto (criar check + colar um `curl` no fim do script), **para** garantir que qualquer falha futura me avise por e-mail sem eu ter que implantar e manter uma ferramenta de monitoramento complexa.
+**JTBD (Job to Be Done):** Quando eu adiciono uma nova tarefa agendada ao meu servidor, quero registrá-la no Healthchecks em menos de um minuto, para garantir que qualquer falha futura me avise por e-mail sem eu ter que implantar e manter uma ferramenta de monitoramento complexa.
 
 ---
-
-## Índice de evidências
-
-| ID  | Evidência                                                                  | Link                                                                      |
-| --- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| E1  | README do repositório (funcionalidades, tecnologias, arquitetura, licença) | https://github.com/healthchecks/healthchecks/blob/master/README.md        |
-| E2  | Release v5.0.3 (27/10/2026)                                                | https://github.com/healthchecks/healthchecks/releases/tag/v5.0.3          |
-| E3  | Página inicial do serviço hospedado                                        | https://healthchecks.io/                                                  |
-| E4  | Estados dos checks (New/Up/Late/Down) e Period/Grace                       | https://healthchecks.io/                                                  |
-| E5  | Casos de uso e depoimentos de usuários                                     | https://healthchecks.io/                                                  |
-| E6  | Documentação da API                                                        | https://healthchecks.io/docs/api/                                         |
-| E7  | Imagens Docker oficiais                                                    | https://hub.docker.com/r/healthchecks/healthchecks                        |
-| E8  | requirements.txt (dependências exatas)                                     | https://github.com/healthchecks/healthchecks/blob/master/requirements.txt |
-| E9  | Arquivo LICENSE (BSD 3-clause)                                             | https://github.com/healthchecks/healthchecks/blob/master/LICENSE          |
-
----
-
-> **Nota de verificação:** este documento foi elaborado com apoio de IA generativa, mas **todas** as afirmações acima foram conferidas por nós diretamente no repositório e no site oficial do Healthchecks nos links indicados. O registro completo do uso de IA está em [`../ia.md`](../ia.md).
