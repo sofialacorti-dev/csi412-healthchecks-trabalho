@@ -130,17 +130,36 @@ classDiagram
 Organização modular da aplicação Django em `hc/` e suas principais dependências entre pacotes.
 
 ```mermaid
-flowchart TD
-    Front["hc.front\n(Dashboard web, views, forms, templates)"] --> API["hc.api\n(Models Check/Ping/Flip/Channel,\nREST API, sendalerts)"]
-    Front --> Accounts["hc.accounts\n(Profile, Project, Member, Auth/2FA)"]
-    API --> Accounts
-    API --> Integrations["hc.integrations\n(Slack, Discord, Email, Webhook,\nTelegram, PagerDuty, etc.)"]
-    Integrations --> API
-    API --> Lib["hc.lib\n(Emails, S3, StatsD, Date, Badges)"]
-    Front --> Lib
-    Accounts --> Lib
-    Logs["hc.logs\n(Registros auxiliares de eventos)"] --> Accounts
-    Payments["hc.payments\n(Planos e assinaturas SaaS)"] --> Accounts
+flowchart TB
+    front["hc.front<br/>(Dashboard web, views,<br/>forms, templates)"]
+    api["hc.api<br/>(Check, Ping, Flip, Channel,<br/>API, sendalerts)"]
+    integrations["hc.integrations<br/>(Slack, Discord, Email,<br/>Webhook, Telegram etc.)"]
+    accounts["hc.accounts<br/>(Profile, Project,<br/>Member, autenticação)"]
+    logs["hc.logs<br/>(Registros de log)"]
+    payments["hc.payments<br/>(Assinaturas)"]
+    lib["hc.lib<br/>(Funções utilitárias)"]
+
+    front -.-> api
+    front -.-> accounts
+    front -.-> integrations
+    front -.-> lib
+
+    api -.-> front
+    api -.-> accounts
+    api -.-> integrations
+    api -.-> lib
+
+    integrations -.-> front
+    integrations -.-> api
+    integrations -.-> accounts
+    integrations -.-> lib
+
+    accounts -.-> front
+    accounts -.-> api
+    accounts -.-> payments
+    accounts -.-> lib
+
+    logs -.-> lib
 ```
 
 ---
