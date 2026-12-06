@@ -131,13 +131,13 @@ Diagrama de pacotes do Healthchecks (v5.0.3). As setas tracejadas indicam depend
 
 ```mermaid
 flowchart TB
-    front["hc.front<br/>(Dashboard web, views,<br/>forms, templates)"]
-    api["hc.api<br/>(Check, Ping, Flip, Channel,<br/>API, sendalerts)"]
-    integrations["hc.integrations<br/>(Slack, Discord, Email,<br/>Webhook, Telegram etc.)"]
-    accounts["hc.accounts<br/>(Profile, Project,<br/>Member, autenticação)"]
-    logs["hc.logs<br/>(Registros de log)"]
-    payments["hc.payments<br/>(Assinaturas)"]
-    lib["hc.lib<br/>(Funções utilitárias)"]
+    front@{ shape: tag-rect, label: "«package»<br/>hc.front<br/>(Dashboard web, views,<br/>forms, templates)" }
+    api@{ shape: tag-rect, label: "«package»<br/>hc.api<br/>(Check, Ping, Flip, Channel,<br/>API, sendalerts)" }
+    integrations@{ shape: tag-rect, label: "«package»<br/>hc.integrations<br/>(Slack, Discord, Email,<br/>Webhook, Telegram etc.)" }
+    accounts@{ shape: tag-rect, label: "«package»<br/>hc.accounts<br/>(Profile, Project,<br/>Member, autenticação)" }
+    logs@{ shape: tag-rect, label: "«package»<br/>hc.logs<br/>(Registros de log)" }
+    payments@{ shape: tag-rect, label: "«package»<br/>hc.payments<br/>(Assinaturas)" }
+    lib@{ shape: tag-rect, label: "«package»<br/>hc.lib<br/>(Funções utilitárias)" }
 
     front -.-> api
     front -.-> accounts
