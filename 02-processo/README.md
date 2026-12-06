@@ -1,7 +1,5 @@
 # 02 — Processo de Desenvolvimento
 
-> Investigação no release v5.0.3 (27/10/2026) / branch `master`. Evidências marcadas como **[E#]**.
-
 ## 1. Modelo de desenvolvimento
 
 Projeto hospedado no GitHub, desenvolvido no branch `master`, com desenvolvimento fortemente
