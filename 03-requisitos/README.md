@@ -1,7 +1,4 @@
-# 03 — Requisitos (software analisado)
-
-> Requisitos do Healthchecks v5.0.3 identificados por arqueologia de código e documentação.
-> Cada requisito cita a evidência no código-fonte local ou na documentação oficial.
+# 03 — Requisitos 
 
 ## Requisitos Funcionais (RF)
 
