@@ -1,10 +1,5 @@
 # 01 — Discovery: O que é o Healthchecks?
 
-> Investigação realizada em 09/11/2026 sobre o release v5.0.3 (publicado em 27/10/2026).
-> Toda seção abaixo indica a evidência que sustenta a afirmação, no formato **[E#]**.
-
----
-
 ## 1. O que é o software?
 
 Healthchecks é um serviço de monitoramento de _cron jobs_ e tarefas agendadas ("cron job monitoring service"). Ele funciona com base no modelo dead man's switch: o sistema monitorado deve enviar um "ping" (requisição HTTP ou e-mail) periodicamente para o Healthchecks. Se o ping esperado **não chega no prazo**, o Healthchecks envia alertas por múltiplos canais.
@@ -32,10 +27,7 @@ O Healthchecks inverte a lógica: em vez de monitorar se o processo rodou, ele a
 
 Público-alvo: desenvolvedores, administradores de sistemas (sysadmins), engenheiros DevOps/SRE e equipes técnicas que operam servidores, automações e tarefas agendadas.
 
-Evidências de quem usa:
-
-- Os casos de uso listados publicamente pelo projeto são todos técnicos: backups de filesystem/banco de dados, e-mails de relatório diários/semanais, renovação de SSL, jobs do Jenkins, tarefas agendadas do Windows, `wp-cron`, GitHub workflows, Kubernetes CronJobs, verificação de replicação de banco, espaço em disco, "I'm alive" de servidores/NAS/routers [[E5]](https://healthchecks.io/)
-- Depoimentos públicos de usuários incluem fundadores de empresas de tecnologia e desenvolvedores que o usam para monitorar gateways IoT e processos de servidor [[E5]](https://healthchecks.io/)
+Principais usuários: usuário, desenvolvedor, administrador de sistemas e membro de equipe.
 
 ---
 
