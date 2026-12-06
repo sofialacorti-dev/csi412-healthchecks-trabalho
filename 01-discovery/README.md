@@ -4,12 +4,12 @@
 
 Healthchecks é um serviço de monitoramento de _cron jobs_ e tarefas agendadas ("cron job monitoring service"). Ele funciona com base no modelo dead man's switch: o sistema monitorado deve enviar um "ping" (requisição HTTP ou e-mail) periodicamente para o Healthchecks. Se o ping esperado **não chega no prazo**, o Healthchecks envia alertas por múltiplos canais.
 
-- Definição do próprio projeto: _"Healthchecks is a cron job monitoring service. It listens for HTTP requests and email messages ('pings') from your cron jobs and scheduled tasks ('checks'). When a ping does not arrive on time, Healthchecks sends out alerts."_ — README do repositório [[E1]](https://github.com/healthchecks/healthchecks/blob/master/README.md)
-- Versão analisada: v5.0.3, publicada em 27/10/2026 [[E2]](https://github.com/healthchecks/healthchecks/releases/tag/v5.0.3)
+- Definição do próprio projeto: _"Healthchecks is a cron job monitoring service. It listens for HTTP requests and email messages ('pings') from your cron jobs and scheduled tasks ('checks'). When a ping does not arrive on time, Healthchecks sends out alerts."_ — README do repositório 
+- Versão analisada: v5.0.3, publicada em 27/10/2026
 
 ### O problema que o software resolve
 
-Falhas em tarefas agendadas (backups, relatórios, renovação de certificados) costumam ser silenciosas: o cron roda (ou falha) sem ninguém olhando, e o problema só é descoberto semanas depois, quando alguém precisa do backup que nunca foi gerado. O próprio projeto descreve isso na documentação pública: _"A failed cron job often has no immediate visible consequences and can go unnoticed for a long time."_ [[E3]](https://healthchecks.io/)
+Falhas em tarefas agendadas (backups, relatórios, renovação de certificados) costumam ser silenciosas: o cron roda (ou falha) sem ninguém olhando, e o problema só é descoberto semanas depois, quando alguém precisa do backup que nunca foi gerado. O próprio projeto descreve isso na documentação pública: _"A failed cron job often has no immediate visible consequences and can go unnoticed for a long time."_ 
 
 O Healthchecks inverte a lógica: em vez de monitorar se o processo rodou, ele alerta quando o sinal de sucesso esperado não chega.
 
@@ -18,8 +18,8 @@ O Healthchecks inverte a lógica: em vez de monitorar se o processo rodou, ele a
 1. O usuário cria um "check" no dashboard e recebe uma **URL de ping única** (ex.: `https://hc.exemplo.com/ping/<uuid>`).
 2. O usuário adiciona ao final do seu script/job uma chamada para essa URL (ex.: `curl -fsS --retry 3 https://hc.exemplo.com/ping/<uuid>`).
 3. Cada check tem dois parâmetros configuráveis: **Period** (intervalo esperado entre pings) e **Grace Time** (tolerância de atraso antes de alertar) [[E4]](https://healthchecks.io/).
-4. Estados possíveis de um check: **New** (sem pings ainda), **Up**, **Late** (passou do Period, dentro do Grace) e **Down** (passou de Period + Grace → dispara notificação) [[E4]](https://healthchecks.io/).
-5. Alternativamente ao Period, o usuário pode definir a expectativa via **expressão cron**, interpretada pela biblioteca `cronsim` [[E1]](https://github.com/healthchecks/healthchecks/blob/master/README.md).
+4. Estados possíveis de um check: **New** (sem pings ainda), **Up**, **Late** (passou do Period, dentro do Grace) e **Down** (passou de Period + Grace → dispara notificação) 
+5. Alternativamente ao Period, o usuário pode definir a expectativa via **expressão cron**, interpretada pela biblioteca `cronsim` 
 
 ---
 
@@ -55,11 +55,11 @@ Banco de dados: PostgreSQL, MySQL ou MariaDB
 
 ## 5. Licença
 
-**BSD 3-clause ("BSD 3-Clause License")** [[E9]](https://github.com/healthchecks/healthchecks/blob/master/LICENSE).
+**BSD 3-clause ("BSD 3-Clause License")** 
 
 > _"Copyright (c) 2015, Pēteris Caune and other contributors. All rights reserved."_ — primeiras linhas do arquivo LICENSE [[E9]](https://github.com/healthchecks/healthchecks/blob/master/LICENSE)
 
-Também declarada no README: _"Healthchecks is licensed under the BSD 3-clause license."_ [[E1]](https://github.com/healthchecks/healthchecks/blob/master/README.md)
+Também declarada no README: _"Healthchecks is licensed under the BSD 3-clause license."_
 
 **Implicação prática:** licença permissiva — permite uso, modificação, redistribuição e uso comercial, desde que o aviso de copyright seja mantido.
 
