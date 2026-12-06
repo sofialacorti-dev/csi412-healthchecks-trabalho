@@ -43,13 +43,14 @@ Principais usuários: usuário, desenvolvedor, administrador de sistemas e membr
 - **Relatórios e lembretes por e-mail:** Relatórios mensais/semanais e lembretes diários/horários.
 - **Gestão de equipes:** Suporte a projetos, membros de time e acesso somente-leitura.
 - **Autenticação:** Login por *magic link* (e-mail), senha e autenticação externa via *header* de proxy.
+
 ---
 
 ## 4. Tecnologias utilizadas
 
-Linguagem: Python 3.12+                                                                      
-Framework: Django 6.1                                              
-Banco de dados: PostgreSQL, MySQL ou MariaDB                              
+- **Linguagem:** Python 3.12+
+- **Framework:** Django 6.1
+- **Banco de dados:** PostgreSQL, MySQL ou MariaDB
 
 ---
 
@@ -65,7 +66,7 @@ Também declarada no README: _"Healthchecks is licensed under the BSD 3-clause l
 
 ---
 
-## 7. Personas
+## 6. Personas
 
 ### Persona 1 — Rafael, engenheiro DevOps (29 anos)
 
