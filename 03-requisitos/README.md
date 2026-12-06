@@ -3,7 +3,7 @@
 ## Requisitos Funcionais (RF)
 
 **RF1 — Recebimento de pings**
-O sistema deve receber pings via HTTP (GET/POST) na URL `/ping/<uuid>`, com variantes
+- O sistema deve receber pings via HTTP (GET/POST) na URL `/ping/<uuid>`, com variantes
 `/fail`, `/start`, `/log` e `<status code>`, e também por *slug* (`/ping/<key>/<slug>`) e
 por e-mail (SMTP).
 *Evidência:* `hc/api/urls.py` (linhas 33–46, 74–78: `ping`, `ping_by_slug` com `fail`,
