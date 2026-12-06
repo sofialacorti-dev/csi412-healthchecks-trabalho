@@ -7,15 +7,26 @@
 
 ## 1. Diagrama de Contexto
 
-Visão de alto nível do Healthchecks interagindo com seus atores externos (cron jobs/servidores, operadores no navegador, canais de notificação e armazenamentos opcionais).
+Visão do Healthchecks interagindo com seus atores externos (cron jobs/servidores, operadores no navegador, canais de notificação e armazenamentos opcionais).
 
 ```mermaid
 flowchart LR
-    Cron["Cron Jobs / Scripts\n(curl, HTTP, SMTP)"] -->|"Pings HTTP / E-mail"| HC["Sistema Healthchecks\n(Web + API + sendalerts + smtpd)"]
-    User["Operador / DevOps / SRE\n(Navegador Web / API Client)"] -->|"Gerencia checks, vê logs"| HC
-    HC -->|"Alertas (Slack, E-mail,\nWebhook, PagerDuty, etc.)"| Channels["Canais de Notificação\nExternos"]
-    HC <-->|"Persistência de estado\ne histórico"| DB[("Banco de Dados\nPostgreSQL / MySQL / SQLite")]
-    HC <-->|"Corpos de ping > 100 bytes\n(opcional)"| S3[("Object Storage\nCompatível com S3")]
+    Contrib["Pessoa Contribuidora<br/>(desenvolvedores)"]
+    Serv["Servidores<br/>(tarefas agendadas)"]
+    User["Usuário<br/>(dev / administrador)"]
+    HC(("Healthchecks"))
+    Mant["Mantenedor<br/>(responsável pelo projeto)"]
+    Notif["Serviços de notificação"]
+    DB["Banco de dados<br/>(PostgreSQL, MySQL etc.)"]
+
+    Contrib -->|"Sugere melhorias no código"| HC
+    Serv -->|"Pings por HTTP ou e-mail"| HC
+    User -->|"Configura verificações"| HC
+    HC -->|"Mostra status e relatórios"| User
+    Mant -->|"Revisa e publica versões"| HC
+    HC -->|"Envia alertas"| Notif
+    HC -->|"Grava e consulta dados"| DB
+    Notif -->|"Entrega o alerta"| User
 ```
 
 ---
