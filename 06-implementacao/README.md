@@ -66,4 +66,4 @@ Conforme a Seção 7 do enunciado (`csi412_tp.pdf`) e a política do Healthcheck
 - **Checklist para entrega no GitHub:**
   - [x] Publicar os commits da intervenção no fork próprio da dupla no GitHub.
   - [x] Abrir Pull Request da branch `feat/scheduled-mute` para `master` com descrição das alterações e saída dos 36 testes.
-  - [ ] Registrar a revisão (*Code Review* / aprovação) feita pela segunda integrante da dupla (`@mariacrd1`) no PR #1.
+  - [x] Registrar a revisão (*Code Review* / aprovação) feita pela segunda integrante da dupla (`@mariacrd1`) no PR #1 e realizar o *merge* em `master`.
