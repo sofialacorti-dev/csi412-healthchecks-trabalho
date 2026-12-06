@@ -169,31 +169,51 @@ flowchart TB
 Fluxo de execução quando um ping chega ou quando o daemon `sendalerts` detecta expiração de `Period + Grace`.
 
 ```mermaid
+%%{init: {"theme":"dark","flowchart":{"curve":"stepAfter"}}}%%
 flowchart TD
-    Start([Início]) --> Recebe{"Evento recebido?"}
-    Recebe -->|"Ping HTTP/SMTP"| Parse["Identifica Check por UUID ou slug\n(views.ping / ping_by_slug)"]
-    Parse --> Filter{"Filtro de body/subject\nou método rejeitado?"}
-    Filter -->|"Sim (ignorar)"| SavePingIgn["Salva Ping com kind = 'ign'"]
-    Filter -->|"Não"| Action{"Tipo de ação?"}
-    Action -->|"/start"| SetStart["Atualiza last_start e last_start_rid"]
-    Action -->|"Sucesso ou /fail"| UpdateStatus["Atualiza last_ping e status ('up' ou 'down')"]
-    UpdateStatus --> CheckFlip{"Status mudou?"}
-    CheckFlip -->|"Sim"| CreateFlip["Cria registro Flip\n(processed = None)"]
-    CheckFlip -->|"Não"| Recalc["Recalcula alert_after via going_down_after()"]
-    CreateFlip --> Recalc
-    SetStart --> Recalc
-    SavePingIgn --> End([Fim])
-    Recalc --> End
+    ini(( )) --> d1{ }
+    d1 -->|"[ping recebido]"| ident["Identificar Check"]
+    d1 -->|"[ciclo do sendalerts]"| busca["Buscar Check com<br/>prazo vencido"]
 
-    Recebe -->|"Loop sendalerts (2s)"| Query["Busca Check com alert_after < now()\ne status != 'down'"]
-    Query --> Found{"Encontrou?"}
-    Found -->|"Não"| End
-    Found -->|"Sim"| Eval["Avalia check.get_status()"]
-    Eval --> IsDown{"Status == 'down'?"}
-    IsDown -->|"Não"| RefreshAA["Atualiza alert_after"] --> End
-    IsDown -->|"Sim"| MarkDown["Atualiza status = 'down', alert_after = None\ne cria Flip(reason='timeout')"]
-    MarkDown --> ProcessFlip["Seleciona canais (select_channels)\ne envia notificações"]
-    ProcessFlip --> End
+    ident --> d2{ }
+    d2 -->|"[rejeitado por filtro ou método]"| ign["Marcar ping<br/>como ignorado"]
+    d2 -->|"[aceito]"| d3{ }
+    d3 -->|"[log]"| log["Marcar ping<br/>como log"]
+    d3 -->|"[start]"| start["Registrar início<br/>da execução"]
+    d3 -->|"[sucesso ou falha]"| upd["Atualizar último ping"]
+    upd --> d4{ }
+    d4 -->|"[status mudou]"| flip["Atualizar status<br/>e criar Flip"]
+    d4 -->|"[status igual]"| m1{ }
+    flip --> m1
+    ign --> m2{ }
+    log --> m2
+    start --> m2
+    m1 --> m2
+    m2 --> salvar["Recalcular alert_after e<br/>salvar Check e Ping"]
+
+    busca --> d5{ }
+    d5 -->|"[encontrado]"| aval["Avaliar status"]
+    d5 -->|"[não encontrado]"| m3{ }
+    aval --> d6{ }
+    d6 -->|"[está down]"| down["Mudar status para down<br/>e criar Flip"]
+    d6 -->|"[não está down]"| prazo["Atualizar alert_after"]
+    down --> m3
+    prazo --> m3
+    m3 --> pend["Buscar Flip<br/>não processado"]
+    pend --> d7{ }
+    d7 -->|"[há Flip]"| canais["Marcar como processado<br/>e selecionar canais"]
+    d7 -->|"[não há Flip]"| m4{ }
+    canais --> d8{ }
+    d8 -->|"[há canais]"| env["Enviar notificações"]
+    d8 -->|"[sem canais]"| m4
+    env --> m4
+
+    salvar --> mf{ }
+    m4 --> mf
+    mf --> fim(("⬤"))
+
+    classDef inicio fill:#cccccc,stroke:#cccccc
+    class ini inicio
 ```
 
 ---
