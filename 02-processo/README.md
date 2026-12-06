@@ -1,97 +1,59 @@
 # 02 — Processo de Desenvolvimento
+A evolução do **Healthchecks** pode ser observada por meio de marcos registrados no histórico do repositório, que evidenciam desde a adição de novas funcionalidades até correções críticas de confiabilidade e melhorias de usabilidade.
 
-## 1. Modelo de desenvolvimento
+### Principais acontecimentos
 
-Projeto hospedado no GitHub, desenvolvido no branch `master`, com desenvolvimento fortemente
-concentrado em um **mantenedor principal**: Pēteris Caune (@cuu508), autor da release v5.0.3
-[E1]. Modelo próximo de "benevolent dictator": o mantenedor revisa e integra contribuições
-externas, que seguem o fluxo descrito na seção 5.
+#### 1. Agendamento por expressões cron (2016)
+* **Tipo de evolução:** Nova funcionalidade (evolução incremental).
+* **Mudança:** Além de intervalos simples, as verificações (*checks*) passaram a aceitar agendas baseadas em expressões `cron` e configuração de fuso horário.
+* **Evidências:** Implementação dividida em etapas nos commits [`8633a5a8`](https://github.com/healthchecks/healthchecks/commit/8633a5a8) (modelo, 05/12/2016), [`6ada656d`](https://github.com/healthchecks/healthchecks/commit/6ada656d) (interface) e [`b22b0a44`](https://github.com/healthchecks/healthchecks/commit/b22b0a44) (validação).
+* **Desdobramento:** Em 2023, o commit [`d65f41d1`](https://github.com/healthchecks/healthchecks/commit/d65f41d1) expandiu o recurso adicionando suporte às agendas `OnCalendar`, do `systemd`.
+* **Análise:** Demonstra evolução incremental bem estruturada, separando camadas de dados, interface e validação antes de expandir o escopo anos depois.
 
-## 2. Versionamento e releases
+#### 2. Falha em processos no Docker (Issue #1201)
+* **Tipo de evolução:** Correção de confiabilidade com mudança na implantação.
+* **Problema:** Um usuário da versão `v3.10` relatou na issue [`#1201`](https://github.com/healthchecks/healthchecks/issues/1201) que os relatórios semanais por e-mail haviam parado de ser enviados.
+* **Investigação:** O mantenedor reproduziu um cenário em que o servidor `uWSGI` continuava atendendo requisições web normalmente, mas não reiniciava o processo interno `sendreports` após uma falha, reportando o bug inclusive ao projeto oficial do `uWSGI`.
+* **Solução:** O commit [`dae1f892`](https://github.com/healthchecks/healthchecks/commit/dae1f892) substituiu o `uWSGI` pelo `gunicorn`, registrando `Fixes: #1349, #1201`. A alteração foi lançada na versão principal **`v5.0`**.
 
-- Histórico oficial em `CHANGELOG.md` ("All notable changes will be documented in this
-  file"), com releases recentes: v5.0 (20/10/2026) → v5.0.1 → v5.0.2 → v5.0.3 (27/10/2026)
-  → v5.1-dev (em desenvolvimento) **[E2]**.
-- Versionamento semântico na prática: mudança de uWSGI→gunicorn nas imagens Docker
-  justificou o bump **major** (v5.0), pois afeta setups existentes **[E2]**.
-- Branch de desenvolvimento contínuo: a própria `master` carrega a tag `v5.1-dev`.
+#### 3. Legibilidade dos alertas por e-mail (Issue #939)
+* **Tipo de evolução:** Melhoria incremental de usabilidade/funcionalidade.
+* **Pedido:** Na issue [`#939`](https://github.com/healthchecks/healthchecks/issues/939), foi solicitado que, quando o corpo do *ping* enviado for muito longo, o sistema corte o início da mensagem em vez do final (preservando as linhas mais recentes de erro/log).
+* **Mudança:** O commit [`6f132c6b`](https://github.com/healthchecks/healthchecks/commit/6f132c6b) (08/04/2026) aplicou o ajuste para os alertas por e-mail, publicado na **`v4.2`**.
+* **Entrega parcial:** A mensagem do commit documenta que a alteração abrange apenas e-mails e que as demais integrações ficariam para etapas futuras (mantendo a issue aberta até 03/11/2026).
 
-### 2.1 Marcos relevantes da evolução do software
+---
 
-A investigação do `CHANGELOG.md` e do histórico de tags no Git evidencia três marcos arquiteturais e funcionais importantes:
+### Como o projeto é desenvolvido
 
-1. **v2.0 (18/03/2022) — Escalabilidade de payloads e robustez de integrações [E2]:**
-   - Introdução de `Ping.body_raw` para armazenar corpos de ping como bytes e suporte opcional a **object storage compatível com S3** (#609), evitando o crescimento excessivo do banco relacional.
-   - Mudança *breaking* na integração Signal (migração de DBus para JSON RPC sobre socket UNIX) e desabilitação automática de canais de e-mail com *bounce* permanente (#446).
-2. **v3.0 (16/10/2023) — Priorização de alertas e observabilidade de disponibilidade [E2]:**
-   - Adição do campo `Channel.last_notify_duration`, utilizado pelo comando `sendalerts` para priorizar o envio pelos canais mais rápidos primeiro (`Flip.select_channels()`).
-   - Exibição de percentual de uptime mensal na página de detalhes do check (#773), suporte a *timezone* nas notificações baseadas em cron (#863) e introdução da integração *notification group* (#894).
-3. **v5.0 (20/10/2026) — Modernização do runtime e supervisão de processos [E2]:**
-   - Substituição do servidor web **uWSGI** pelo **gunicorn** nas imagens Docker oficiais (#1349, #1201), justificando o incremento *major* de versão.
-   - Alteração no modelo de tolerância a falhas dos processos filhos (`sendalerts`, `sendreports`, `smtpd`): a falha de qualquer processo encerra o contêiner para reinício coordenado, e o listener SMTP passou a utilizar `minismtpd` (#1359 na v5.0.2).
+O Healthchecks segue um fluxo **iterativo e incremental**: o sistema evolui por meio de pequenas alterações registradas em commits e empacotadas em releases periódicas. Trata-se de um projeto *open source* com **manutenção centralizada** — Pēteris Caune é o autor da grande maioria dos commits —, mas aberto à colaboração da comunidade por meio de relatos de bugs, sugestões de melhoria e envio de código (*Pull Requests*).
 
-## 3. CI/CD (GitHub Actions) [E3]
+#### Práticas observadas
 
-| Workflow | O que faz |
-|---|---|
-| `tests.yml` | Matriz de testes: **4 bancos** (sqlite, postgres, mysql, mariadb) × **4 versões de Python** (3.12–3.15), em push/PR para `master` |
-| `mypy.yml` | Verificação de tipos estáticos (mypy) |
-| `coverage.yml` | Cobertura de testes |
-| `publish_docker_image.yml` | Publicação da imagem Docker multi-arquitetura |
+1. **Desenvolvimento incremental:** O suporte a `cron` foi construído em partes isoladas (modelo → interface → validação) e ampliado anos depois com `OnCalendar`.
+2. **Evolução orientada ao uso real:** Problemas e demandas reais guiam o roadmap, como a falha nos relatórios semanais (`#1201`) e a formatação de payloads longos (`#939`).
+3. **Investigação antes da correção:** Antes de alterar a stack na `#1201`, houve análise de logs, reprodução do erro e reporte externo, culminando na migração para o `gunicorn` (`dae1f892`).
+4. **Entregas parciais:** Na `#939`, a melhoria foi entregue primeiro para e-mail (`6f132c6b`), postergando outras integrações para não bloquear a liberação de valor.
+5. **Rastreabilidade:** Os commits vinculam diretamente as issues (`Fixes: #1349, #1201`, `cc: #939`) e são consolidados no `CHANGELOG.md` e nas *releases*, conectando problema, código e versão.
+6. **Garantia de qualidade:** Uso de testes automatizados via **GitHub Actions**, checagem estática de tipos com **Mypy** e padrões de formatação/linting definidos no `CONTRIBUTING.md` (como o **Ruff**).
+7. **Gestão semântica de versões:** Como a troca do servidor web impactava ambientes de produção existentes, a mudança foi publicada como uma *major release* (`v5.0`) acompanhada de instruções de migração.
 
-## 4. Práticas de qualidade de código [E4]
+---
 
-- Formatação com **ruff**; tipagem estática com **mypy** (`mypy.ini` no repositório).
-- Regra explícita do CONTRIBUTING: *"If you are fixing a bug or adding a feature, add a
-  test. Run tests before submitting"* — teste é **obrigatório** para toda mudança.
-- Filosofia declarada: *"Prefer simplicity over cleverness"*.
-- Documentação em Markdown, gerada em HTML pelo comando `manage.py render_docs`.
+### Relação com os processos de Engenharia de Software
 
-## 5. Fluxo de contribuição [E4]
+#### 1. Desenvolvimento Incremental
+* **Relação:** Construção fatiada do suporte a `cron`, posterior expansão para `OnCalendar` e liberação parcial da `#939` apenas para e-mail.
+* **Benefício:** Mudanças menores facilitam testes e revisões de código, entregando valor rápido sem aguardar uma solução completa.
+* **Crítica:** Entregas parciais podem gerar inconsistência entre canais (como e-mail vs. outras integrações na `#939`). Além disso, incrementos sucessivos exigem refatoração contínua para evitar degradação arquitetural.
 
-1. **Issue antes de feature**: contribuições maiores que um bugfix simples exigem issue de
-   discussão prévia — risco de "não" ou "sim, mas diferente" após implementação.
-2. **PRs atualmente desativados** no GitHub devido a spam gerado por IA. Contribuições de
-   código continuam aceitas: o contribuidor menciona o repositório/branch com a feature
-   pronta em um **comentário de issue**.
-3. **Política anti-IA explícita**: *"I do not accept content generated or touched up by AI
-   tools"* — PRs/issues gerados por LLM são fechados sem discussão; e-mails escritos por
-   LLM são marcados como spam. O template de PR inclui checkbox *"No AI tools were used in
-   preparing this PR"* [E5].
-4. **Integrações novas**: critérios definidos (interesse real de usuários, API pública do
-   serviço integrado, viabilidade via webhooks/e-mail) e receita padronizada de arquivos a
-   alterar (`hc/integrations/<kind>/`, `TRANSPORTS` em `hc/api/models.py`, templates, testes).
+#### 2. Engenharia de Software Orientada a Reúso
+* **Relação:** Baseado no framework **Django** e em bibliotecas externas como `cronsim` e `oncalendar`, além da substituição de um componente de terceiros (`uWSGI`) por outro (`gunicorn`).
+* **Benefício:** Evita reinventar funcionalidades de infraestrutura e permite focar no domínio principal do monitoramento de tarefas.
+* **Crítica:** Gera dependência externa. Na `#1201`, a falha decorreu do comportamento do próprio `uWSGI`, exigindo uma troca de componente que impactou a implantação dos usuários.
 
-## 6. Processo de segurança [E6]
+#### 3. Manifesto Ágil
+* **Relação:** Resposta rápida a problemas reais reportados (`#1201` e `#939`) e entregas frequentes de software funcionando, alinhadas aos valores de *software em funcionamento* e *resposta a mudanças*.
+* **Limite e Crítica:** Receber *issues* assíncronas no GitHub não equivale à colaboração contínua com um cliente dedicada como em métodos ágeis tradicionais, e demandas parciais podem permanecer abertas por longos períodos (`#939`). Embora adote práticas ágeis (entregas incrementais, integração contínua), **não há evidência suficiente para afirmar que o projeto segue formalmente Scrum, XP ou Kanban**.
 
-Vulnerabilidades são reportadas por e-mail privado (`contact@healthchecks.io`), fora do
-rastreador público de issues — prática padrão de *coordinated disclosure*.
-
-## 7. Análise crítica: relação com conceitos de processos de software
-
-O Healthchecks não segue rigidamente um único framework prescritivo (como Scrum, RUP ou Modelo Spotify), pois sua equipe nuclear é centrada em um único mantenedor principal. Ainda assim, suas práticas concretas se relacionam diretamente com conceitos clássicos da disciplina:
-
-- **Desenvolvimento Incremental:** Em vez de grandes entregas monolíticas no estilo **Cascata**, o projeto evolui por incrementos pequenos e frequentes (`v5.0` → `v5.0.1` → `v5.0.2` → `v5.0.3` → `v5.1-dev` em poucos dias no `CHANGELOG.md` **[E2]**). Cada release entrega valor imediato em produção (tanto no SaaS `healthchecks.io` quanto nas imagens Docker), mantendo compatibilidade e evoluindo o esquema via migrações Django.
-- **Extreme Programming (XP):** Observam-se fortemente as práticas de **testes automatizados obrigatórios** (*"If you are fixing a bug or adding a feature, add a test. Run tests before submitting"* **[E4]**), **integração contínua** (matriz de testes em 4 bancos × 4 versões de Python no GitHub Actions **[E3]**) e **simplicidade** (*"Prefer simplicity over cleverness"* **[E4]**). Por outro lado, não há evidência de *pair programming* presencial contínuo devido à natureza assíncrona open source.
-- **Reuso de Software:** O projeto pratica reuso sistemático em dois níveis: (1) reuso de bibliotecas maduras (`Django`, `cronsim`, `fido2`, `pyotp`, `pydantic` **[E8]** em `requirements.txt`), evitando reimplementar criptografia ou parsers cron; e (2) reuso arquitetural interno por meio da classe base `Transport` (`hc/api/transports.py`), que padroniza o contrato de notificação para mais de 25 integrações em `hc/integrations/`.
-- **Manifesto Ágil (e contraste com Cascata/Scrum):** A priorização responde diretamente a demandas reais de usuários em issues (ex.: suporte a prioridades no Gotify `#990`, ajuste de timezone `#1230`), valorizando *software funcionando* e *resposta a mudanças* acima de documentação burocrática pesada típica do modelo Cascata. Entretanto, não há *sprints* com *time-boxing*, *daily standups* (Scrum) nem *squads/tribes* (Modelo Spotify), já que a coordenação é centralizada no mantenedor.
-
-## 7. Implicações para nossa intervenção (06-implementacao)
-
-- Não haverá PR upstream: com PRs desativados, faremos a evolução em **fork próprio**
-  (branch dedicado + PR no nosso repositório), documentando a divergência.
-- Seguiremos as práticas do projeto: testes obrigatórios, formatação ruff, tipagem mypy e
-  mudança mínima e simples, alinhada à filosofia "simplicidade > esperteza".
-- Trabalho realizado na disciplina em repositório próprio, sem submeter conteúdo ao
-  upstream (respeitando a política de IA do projeto).
-
-## Índice de evidências
-
-| ID | Evidência | Link/local |
-|----|-----------|------------|
-| E1 | Release v5.0.3 (autor) | https://github.com/healthchecks/healthchecks/releases/tag/v5.0.3 |
-| E2 | CHANGELOG.md | CHANGELOG.md (repositório local) |
-| E3 | Workflows de CI | `.github/workflows/{tests,mypy,coverage,publish_docker_image}.yml` |
-| E4 | Processo de contribuição e estilo | CONTRIBUTING.md |
-| E5 | Template de PR (disclosure de IA) | `.github/pull_request_template.md` |
-| E6 | Política de segurança | SECURITY.md |
+> **Síntese:** Os três acontecimentos ilustram três dimensões clássicas da evolução de software: adição de funcionalidade (`cron`), manutenção corretiva/adaptativa de confiabilidade (`#1201`) e melhoria de usabilidade (`#939`).
