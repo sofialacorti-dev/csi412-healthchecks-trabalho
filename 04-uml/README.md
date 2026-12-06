@@ -127,7 +127,7 @@ classDiagram
 
 ## 3. Diagrama de Pacotes
 
-Organização modular da aplicação Django em `hc/` e suas principais dependências entre pacotes.
+Diagrama de pacotes do Healthchecks (v5.0.3). As setas tracejadas indicam dependências identificadas no código.
 
 ```mermaid
 flowchart TB
