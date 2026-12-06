@@ -17,7 +17,7 @@ O Healthchecks inverte a lógica: em vez de monitorar se o processo rodou, ele a
 
 1. O usuário cria um "check" no dashboard e recebe uma **URL de ping única** (ex.: `https://hc.exemplo.com/ping/<uuid>`).
 2. O usuário adiciona ao final do seu script/job uma chamada para essa URL (ex.: `curl -fsS --retry 3 https://hc.exemplo.com/ping/<uuid>`).
-3. Cada check tem dois parâmetros configuráveis: **Period** (intervalo esperado entre pings) e **Grace Time** (tolerância de atraso antes de alertar) [[E4]](https://healthchecks.io/).
+3. Cada check tem dois parâmetros configuráveis: **Period** (intervalo esperado entre pings) e **Grace Time** (tolerância de atraso antes de alertar).
 4. Estados possíveis de um check: **New** (sem pings ainda), **Up**, **Late** (passou do Period, dentro do Grace) e **Down** (passou de Period + Grace → dispara notificação) 
 5. Alternativamente ao Period, o usuário pode definir a expectativa via **expressão cron**, interpretada pela biblioteca `cronsim` 
 
@@ -57,7 +57,7 @@ Banco de dados: PostgreSQL, MySQL ou MariaDB
 
 **BSD 3-clause ("BSD 3-Clause License")** 
 
-> _"Copyright (c) 2015, Pēteris Caune and other contributors. All rights reserved."_ — primeiras linhas do arquivo LICENSE [[E9]](https://github.com/healthchecks/healthchecks/blob/master/LICENSE)
+> _"Copyright (c) 2015, Pēteris Caune and other contributors. All rights reserved."_ — primeiras linhas do arquivo LICENSE.
 
 Também declarada no README: _"Healthchecks is licensed under the BSD 3-clause license."_
 
