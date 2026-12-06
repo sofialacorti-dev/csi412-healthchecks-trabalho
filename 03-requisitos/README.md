@@ -10,20 +10,20 @@ por e-mail (SMTP).
 `start`, `log`, `exitstatus`); `manage.py smtpd` (README).
 
 **RF2 — Avaliação de estado e disparo de alerta**
-O sistema deve avaliar continuamente cada check contra Period + Grace Time e transitar
+- O sistema deve avaliar continuamente cada check contra Period + Grace Time e transitar
 entre os estados **new / up / late / down / paused**, disparando notificações ao entrar
 em "down".
 *Evidência:* `hc/api/models.py` linha 38 (`STATUSES`), `get_status()`, `notify()`
 (linha 1152) e processamento de flips; comando `sendalerts`.
 
 **RF3 — Notificação multicanal**
-O sistema deve enviar alertas pelos canais vinculados ao projeto (e-mail, webhooks,
+- O sistema deve enviar alertas pelos canais vinculados ao projeto (e-mail, webhooks,
 Slack, Discord, Telegram, PagerDuty, entre outros).
 *Evidência:* `hc/api/transports.py` (classe base `Transport.notify()`), pacote
 `hc/integrations/` (25+ integrações), README [F4].
 
 **RF4 — API REST de gerenciamento**
-O sistema deve expor API autenticada (v1/v2/v3) para listar/criar/atualizar/pausar/
+- O sistema deve expor API autenticada (v1/v2/v3) para listar/criar/atualizar/pausar/
 retomar checks, consultar pings, flips, canais e badges.
 *Evidência:* `hc/api/urls.py` linhas 48–72 (`api/v1|v2|v3/`: `checks/`, `pause`,
 `resume`, `pings/`, `flips/`, `channels/`, `badges/`).
@@ -31,23 +31,23 @@ retomar checks, consultar pings, flips, canais e badges.
 ## Requisitos Não-Funcionais (RNF)
 
 **RNF1 — Confiabilidade**
-O endpoint de pings deve operar de forma leve e contínua (processo dedicado `sendalerts`
+- O endpoint de pings deve operar de forma leve e contínua (processo dedicado `sendalerts`
 monitora prazos independentemente da navegação no dashboard); testes em matriz de 4 SGBDs
 × 4 versões de Python garantem portabilidade e estabilidade.
 *Evidência:* README (arquitetura de processos); `.github/workflows/tests.yml`.
 
 **RNF2 — Segurança e privacidade**
-URLs de ping devem ser imprevisíveis (UUID v4); autenticação 2FA deve suportar WebAuthn
+- URLs de ping devem ser imprevisíveis (UUID v4); autenticação 2FA deve suportar WebAuthn
 e TOTP; vulnerabilidades reportadas por canal privado.
 *Evidência:* rotas por UUID em `hc/api/urls.py`; README [F10]; SECURITY.md.
 
 **RNF3 — Desempenho e eficiência de armazenamento**
-Corpos de ping devem ser truncados a limite configurável (`PING_BODY_LIMIT`) e,
+- Corpos de ping devem ser truncados a limite configurável (`PING_BODY_LIMIT`) e,
 opcionalmente, movidos para object storage (S3), evitando inchaço do banco.
 *Evidência:* `hc/api/views.py` linhas 228 e 258–259 (`Ping-Body-Limit`); README [F12].
 
 **RNF4 — Manutenibilidade**
-Código Python tipado e verificado com mypy; formatação com ruff; **teste obrigatório**
+- Código Python tipado e verificado com mypy; formatação com ruff; **teste obrigatório**
 para bugfix/feature; self-hosting documentado (Docker multi-arquitetura) e configuração
 100% via variáveis de ambiente.
 *Evidência:* CONTRIBUTING.md; `mypy.ini`; README [F11]; `hc/settings.py`.
