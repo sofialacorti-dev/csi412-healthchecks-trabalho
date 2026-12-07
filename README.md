@@ -20,6 +20,7 @@ Adição de **Silenciamento Temporário Programado (`muted_until`)** ao modelo `
 ## Apresentação
 
 - **Slides no Canva:** https://canva.link/mmv2nus3b5inpid
+- **Slides em PDF:** [`apresentacao/Apresentação.ES.pdf`](apresentacao/Apresenta%C3%A7%C3%A3o.ES.pdf)
 
 ## Estrutura do repositório
 
