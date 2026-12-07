@@ -17,6 +17,10 @@ Investigar, compreender e propor uma pequena evolução em um software livre exi
 
 Adição de **Silenciamento Temporário Programado (`muted_until`)** ao modelo `Check` e à API REST (`POST /api/v3/checks/<uuid>/mute`), permitindo suprimir alertas durante janelas de manutenção planejada com expiração automática — evitando falsos positivos e o risco de esquecer um check em estado `paused` indefinidamente. Detalhes em [`05-evolucao/README.md`](05-evolucao/README.md) e [`06-implementacao/README.md`](06-implementacao/README.md).
 
+## Apresentação
+
+- **Slides no Canva:** https://canva.link/mmv2nus3b5inpid
+
 ## Estrutura do repositório
 
 ```
@@ -28,6 +32,7 @@ Adição de **Silenciamento Temporário Programado (`muted_until`)** ao modelo `
 06-implementacao/ # Intervenção prática (código, testes, branch, PR)
 07-etica/         # Questões éticas
 08-ia/            # Uso de IA (arquivo ia.md)
+apresentacao/     # Link da apresentação no Canva e imagens de apoio
 ```
 
 ## Como executar
